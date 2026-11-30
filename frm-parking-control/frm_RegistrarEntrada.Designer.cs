@@ -156,6 +156,7 @@
             mskPlacaveiculo.Name = "mskPlacaveiculo";
             mskPlacaveiculo.Size = new Size(103, 29);
             mskPlacaveiculo.TabIndex = 1;
+            mskPlacaveiculo.KeyDown += mskPlacaveiculo_KeyDown;
             // 
             // lblPlacaVeiculo
             // 
@@ -186,6 +187,7 @@
             // txtCorModelo
             // 
             txtCorModelo.BorderStyle = BorderStyle.FixedSingle;
+            txtCorModelo.Enabled = false;
             txtCorModelo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtCorModelo.Location = new Point(187, 82);
             txtCorModelo.Name = "txtCorModelo";
@@ -195,6 +197,7 @@
             // txtNomeCliente
             // 
             txtNomeCliente.BorderStyle = BorderStyle.FixedSingle;
+            txtNomeCliente.Enabled = false;
             txtNomeCliente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtNomeCliente.Location = new Point(187, 42);
             txtNomeCliente.Name = "txtNomeCliente";
@@ -273,6 +276,7 @@
             // txtVagaSelecionada
             // 
             txtVagaSelecionada.BorderStyle = BorderStyle.FixedSingle;
+            txtVagaSelecionada.Enabled = false;
             txtVagaSelecionada.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtVagaSelecionada.ForeColor = Color.Black;
             txtVagaSelecionada.Location = new Point(238, 41);
@@ -346,6 +350,7 @@
             btnRegistrarEntrada.Text = "Registrar Entrada";
             btnRegistrarEntrada.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarEntrada.UseVisualStyleBackColor = false;
+            btnRegistrarEntrada.Click += btnRegistrarEntrada_Click;
             // 
             // frm_RegistrarEntrada
             // 

@@ -34,10 +34,7 @@ namespace frm_parking_control
             {
                 MessageBox.Show("Veiculo não encontrado!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
-                btnRegistrarEntrada.Enabled = false;
-                mskPlacaveiculo.Clear();
-                txtNomeCliente.Clear();
-                txtCorModelo.Clear();
+                LimparCampos();
                 return;
             }
 
@@ -46,6 +43,33 @@ namespace frm_parking_control
             btnRegistrarEntrada.Enabled = true;
             txtNomeCliente.Text = dadosVeiculo.NomeCliente;
             txtCorModelo.Text = $"{dadosVeiculo.Cor} / {dadosVeiculo.Modelo}";
+            btnRegistrarEntrada.Focus();
         }
+
+        private void mskPlacaveiculo_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnBuscarPorPlaca_Click(sender, e);
+                e.SuppressKeyPress = true;
+            }
+        }
+        private void btnRegistrarEntrada_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+
+
+
+        //metodo para limpeza de objetos
+        private void LimparCampos()
+        {
+            mskPlacaveiculo.Clear();
+            txtNomeCliente.Clear();
+            txtCorModelo.Clear();
+            mskPlacaveiculo.Focus();
+        }
+
     }
 }
