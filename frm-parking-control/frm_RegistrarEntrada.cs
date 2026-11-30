@@ -65,7 +65,7 @@ namespace frm_parking_control
         {
             if (dadosVeiculo == null)
             {
-                MessageBox.Show("Não foi possível encontrar o veículo"); 
+                MessageBox.Show("Não foi possível encontrar o veículo");
                 return;
             }
 
@@ -99,5 +99,12 @@ namespace frm_parking_control
             mskPlacaveiculo.Focus();
         }
 
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+
+            this.DialogResult= DialogResult.Cancel;
+
+        }
     }
 }

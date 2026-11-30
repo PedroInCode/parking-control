@@ -55,16 +55,25 @@ namespace frm_parking_control
         public void cardVaga_Click(object sender, EventArgs e)
         {
             ctr_StatusVagas cardSelecionado = (ctr_StatusVagas)sender;
+            this.Hide();
 
             if (cardSelecionado.StatusVaga == EStatusVagas.Livre)
             {
                 frm_RegistrarEntrada frmRegistrarEntrada = new frm_RegistrarEntrada(cardSelecionado.NumVaga, cardSelecionado.IdVaga);
 
+                var form = frmRegistrarEntrada.ShowDialog();
+                
+
                 // Só recarrega os cards se a entrada foi realmente registrada
-                if (frmRegistrarEntrada.ShowDialog() == DialogResult.OK)
+                if (form == DialogResult.OK)
                 {
                     CarregarDadosEMontarVisualizacao();
+
+                } else if(form == DialogResult.Cancel)
+                {
+                    this.Show();
                 }
+
             }
             else
             {
@@ -76,6 +85,7 @@ namespace frm_parking_control
                     CarregarDadosEMontarVisualizacao();
                 }
             }
+
         }
     }
 }
