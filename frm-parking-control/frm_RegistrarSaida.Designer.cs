@@ -37,8 +37,6 @@
             panel2 = new Panel();
             btnCancelar = new Button();
             btnRegistrarSaida = new Button();
-            grpBuscarVeiculo = new GroupBox();
-            btnBuscarPorPlaca = new Button();
             mskPlacaveiculo = new MaskedTextBox();
             lblPlacaVeiculo = new Label();
             grpDadosVeiculo = new GroupBox();
@@ -67,7 +65,6 @@
             pnlCabecalho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             panel2.SuspendLayout();
-            grpBuscarVeiculo.SuspendLayout();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
@@ -165,6 +162,7 @@
             // btnRegistrarSaida
             // 
             btnRegistrarSaida.BackColor = Color.FromArgb(39, 133, 43);
+            btnRegistrarSaida.Enabled = false;
             btnRegistrarSaida.FlatStyle = FlatStyle.Flat;
             btnRegistrarSaida.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnRegistrarSaida.ForeColor = Color.White;
@@ -179,54 +177,23 @@
             btnRegistrarSaida.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarSaida.UseVisualStyleBackColor = false;
             // 
-            // grpBuscarVeiculo
-            // 
-            grpBuscarVeiculo.Controls.Add(btnBuscarPorPlaca);
-            grpBuscarVeiculo.Controls.Add(mskPlacaveiculo);
-            grpBuscarVeiculo.Controls.Add(lblPlacaVeiculo);
-            grpBuscarVeiculo.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            grpBuscarVeiculo.ForeColor = Color.FromArgb(5, 31, 71);
-            grpBuscarVeiculo.Location = new Point(17, 119);
-            grpBuscarVeiculo.Margin = new Padding(4);
-            grpBuscarVeiculo.Name = "grpBuscarVeiculo";
-            grpBuscarVeiculo.Padding = new Padding(4);
-            grpBuscarVeiculo.Size = new Size(1016, 98);
-            grpBuscarVeiculo.TabIndex = 2;
-            grpBuscarVeiculo.TabStop = false;
-            grpBuscarVeiculo.Text = "Buscar Veículo";
-            // 
-            // btnBuscarPorPlaca
-            // 
-            btnBuscarPorPlaca.BackColor = Color.FromArgb(5, 31, 71);
-            btnBuscarPorPlaca.FlatAppearance.BorderColor = Color.Silver;
-            btnBuscarPorPlaca.FlatStyle = FlatStyle.Flat;
-            btnBuscarPorPlaca.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnBuscarPorPlaca.ForeColor = Color.White;
-            btnBuscarPorPlaca.Location = new Point(317, 39);
-            btnBuscarPorPlaca.Margin = new Padding(4);
-            btnBuscarPorPlaca.Name = "btnBuscarPorPlaca";
-            btnBuscarPorPlaca.Size = new Size(196, 31);
-            btnBuscarPorPlaca.TabIndex = 2;
-            btnBuscarPorPlaca.Text = "🔍 Buscar Por Placa";
-            btnBuscarPorPlaca.TextAlign = ContentAlignment.MiddleLeft;
-            btnBuscarPorPlaca.UseVisualStyleBackColor = false;
-            // 
             // mskPlacaveiculo
             // 
             mskPlacaveiculo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            mskPlacaveiculo.Location = new Point(209, 40);
+            mskPlacaveiculo.Location = new Point(192, 34);
             mskPlacaveiculo.Margin = new Padding(4);
-            mskPlacaveiculo.Mask = "AAA-0000";
+            mskPlacaveiculo.Mask = "AAAAAAA";
             mskPlacaveiculo.Name = "mskPlacaveiculo";
-            mskPlacaveiculo.Size = new Size(100, 29);
+            mskPlacaveiculo.Size = new Size(106, 29);
             mskPlacaveiculo.TabIndex = 1;
+            mskPlacaveiculo.TextAlign = HorizontalAlignment.Center;
             // 
             // lblPlacaVeiculo
             // 
             lblPlacaVeiculo.AutoSize = true;
             lblPlacaVeiculo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblPlacaVeiculo.ForeColor = Color.Black;
-            lblPlacaVeiculo.Location = new Point(43, 43);
+            lblPlacaVeiculo.Location = new Point(26, 37);
             lblPlacaVeiculo.Margin = new Padding(4, 0, 4, 0);
             lblPlacaVeiculo.Name = "lblPlacaVeiculo";
             lblPlacaVeiculo.Size = new Size(158, 22);
@@ -235,7 +202,9 @@
             // 
             // grpDadosVeiculo
             // 
+            grpDadosVeiculo.Controls.Add(mskPlacaveiculo);
             grpDadosVeiculo.Controls.Add(txtNomeCliente);
+            grpDadosVeiculo.Controls.Add(lblPlacaVeiculo);
             grpDadosVeiculo.Controls.Add(txtCorModelo);
             grpDadosVeiculo.Controls.Add(txtNumeroVaga);
             grpDadosVeiculo.Controls.Add(lblVaga);
@@ -243,7 +212,7 @@
             grpDadosVeiculo.Controls.Add(lblCliente);
             grpDadosVeiculo.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpDadosVeiculo.ForeColor = Color.FromArgb(5, 31, 71);
-            grpDadosVeiculo.Location = new Point(17, 225);
+            grpDadosVeiculo.Location = new Point(17, 128);
             grpDadosVeiculo.Margin = new Padding(4);
             grpDadosVeiculo.Name = "grpDadosVeiculo";
             grpDadosVeiculo.Padding = new Padding(4);
@@ -254,8 +223,9 @@
             // 
             // txtNomeCliente
             // 
+            txtNomeCliente.Enabled = false;
             txtNomeCliente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtNomeCliente.Location = new Point(139, 37);
+            txtNomeCliente.Location = new Point(149, 69);
             txtNomeCliente.Margin = new Padding(4);
             txtNomeCliente.Name = "txtNomeCliente";
             txtNomeCliente.Size = new Size(260, 29);
@@ -263,8 +233,9 @@
             // 
             // txtCorModelo
             // 
+            txtCorModelo.Enabled = false;
             txtCorModelo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCorModelo.Location = new Point(139, 78);
+            txtCorModelo.Location = new Point(149, 110);
             txtCorModelo.Margin = new Padding(4);
             txtCorModelo.Name = "txtCorModelo";
             txtCorModelo.Size = new Size(260, 29);
@@ -272,8 +243,9 @@
             // 
             // txtNumeroVaga
             // 
+            txtNumeroVaga.Enabled = false;
             txtNumeroVaga.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtNumeroVaga.Location = new Point(139, 124);
+            txtNumeroVaga.Location = new Point(149, 156);
             txtNumeroVaga.Margin = new Padding(4);
             txtNumeroVaga.Name = "txtNumeroVaga";
             txtNumeroVaga.Size = new Size(260, 29);
@@ -284,7 +256,7 @@
             lblVaga.AutoSize = true;
             lblVaga.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblVaga.ForeColor = Color.Black;
-            lblVaga.Location = new Point(16, 127);
+            lblVaga.Location = new Point(26, 159);
             lblVaga.Margin = new Padding(4, 0, 4, 0);
             lblVaga.Name = "lblVaga";
             lblVaga.Size = new Size(58, 22);
@@ -296,7 +268,7 @@
             lblCorModelo.AutoSize = true;
             lblCorModelo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblCorModelo.ForeColor = Color.Black;
-            lblCorModelo.Location = new Point(16, 83);
+            lblCorModelo.Location = new Point(26, 115);
             lblCorModelo.Margin = new Padding(4, 0, 4, 0);
             lblCorModelo.Name = "lblCorModelo";
             lblCorModelo.Size = new Size(124, 22);
@@ -308,7 +280,7 @@
             lblCliente.AutoSize = true;
             lblCliente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblCliente.ForeColor = Color.Black;
-            lblCliente.Location = new Point(16, 44);
+            lblCliente.Location = new Point(26, 76);
             lblCliente.Margin = new Padding(4, 0, 4, 0);
             lblCliente.Name = "lblCliente";
             lblCliente.Size = new Size(74, 22);
@@ -325,7 +297,7 @@
             grpMovimentacao.Controls.Add(lblDataHoraEntrada);
             grpMovimentacao.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpMovimentacao.ForeColor = Color.FromArgb(5, 31, 71);
-            grpMovimentacao.Location = new Point(494, 225);
+            grpMovimentacao.Location = new Point(494, 128);
             grpMovimentacao.Margin = new Padding(4);
             grpMovimentacao.Name = "grpMovimentacao";
             grpMovimentacao.Padding = new Padding(4);
@@ -383,6 +355,7 @@
             // 
             // txtDtHoraEntrada
             // 
+            txtDtHoraEntrada.Enabled = false;
             txtDtHoraEntrada.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtDtHoraEntrada.Location = new Point(232, 30);
             txtDtHoraEntrada.Margin = new Padding(4);
@@ -411,7 +384,7 @@
             grpCalculo.Controls.Add(lblTempoPermanencia);
             grpCalculo.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpCalculo.ForeColor = Color.FromArgb(5, 31, 71);
-            grpCalculo.Location = new Point(494, 386);
+            grpCalculo.Location = new Point(494, 289);
             grpCalculo.Margin = new Padding(4);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Padding = new Padding(4);
@@ -516,7 +489,6 @@
             Controls.Add(grpCalculo);
             Controls.Add(grpMovimentacao);
             Controls.Add(grpDadosVeiculo);
-            Controls.Add(grpBuscarVeiculo);
             Controls.Add(panel2);
             Controls.Add(pnlCabecalho);
             Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -530,8 +502,6 @@
             pnlCabecalho.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             panel2.ResumeLayout(false);
-            grpBuscarVeiculo.ResumeLayout(false);
-            grpBuscarVeiculo.PerformLayout();
             grpDadosVeiculo.ResumeLayout(false);
             grpDadosVeiculo.PerformLayout();
             grpMovimentacao.ResumeLayout(false);
@@ -547,10 +517,8 @@
 
         private Panel pnlCabecalho;
         private Panel panel2;
-        private GroupBox grpBuscarVeiculo;
         private Label lblPlacaVeiculo;
         private MaskedTextBox mskPlacaveiculo;
-        private Button btnBuscarPorPlaca;
         private GroupBox grpDadosVeiculo;
         private Label lblCliente;
         private Label lblCorModelo;

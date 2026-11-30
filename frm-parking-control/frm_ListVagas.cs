@@ -68,6 +68,7 @@ namespace frm_parking_control
                 if (form == DialogResult.OK)
                 {
                     CarregarDadosEMontarVisualizacao();
+                    this.Show();
 
                 } else if(form == DialogResult.Cancel)
                 {
@@ -78,6 +79,7 @@ namespace frm_parking_control
             else
             {
                 frm_RegistrarSaida frmRegistrarSaida = new frm_RegistrarSaida();
+                frmRegistrarSaida.ShowDialog();
 
                 // Já deixa preparado para fazer o mesmo na tela de saída
                 if (frmRegistrarSaida.ShowDialog() == DialogResult.OK)
