@@ -78,13 +78,19 @@ namespace frm_parking_control
             }
             else
             {
-                frm_RegistrarSaida frmRegistrarSaida = new frm_RegistrarSaida();
-                frmRegistrarSaida.ShowDialog();
+                frm_RegistrarSaida frmRegistrarSaida = new frm_RegistrarSaida(cardSelecionado.NumVaga, cardSelecionado.IdVaga);
+                
+                var form = frmRegistrarSaida.ShowDialog();
 
                 // Já deixa preparado para fazer o mesmo na tela de saída
-                if (frmRegistrarSaida.ShowDialog() == DialogResult.OK)
+                if (form == DialogResult.OK)
                 {
                     CarregarDadosEMontarVisualizacao();
+                    this.Show();
+                }
+                else
+                {
+                    this.Show();
                 }
             }
 

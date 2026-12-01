@@ -158,6 +158,7 @@
             btnCancelar.Text = "Cancelar";
             btnCancelar.TextAlign = ContentAlignment.MiddleRight;
             btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // btnRegistrarSaida
             // 
@@ -179,21 +180,24 @@
             // 
             // mskPlacaveiculo
             // 
-            mskPlacaveiculo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            mskPlacaveiculo.Location = new Point(192, 34);
+            mskPlacaveiculo.BackColor = Color.White;
+            mskPlacaveiculo.BorderStyle = BorderStyle.FixedSingle;
+            mskPlacaveiculo.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            mskPlacaveiculo.ForeColor = Color.Black;
+            mskPlacaveiculo.Location = new Point(189, 59);
             mskPlacaveiculo.Margin = new Padding(4);
             mskPlacaveiculo.Mask = "AAAAAAA";
             mskPlacaveiculo.Name = "mskPlacaveiculo";
-            mskPlacaveiculo.Size = new Size(106, 29);
+            mskPlacaveiculo.ReadOnly = true;
+            mskPlacaveiculo.Size = new Size(97, 29);
             mskPlacaveiculo.TabIndex = 1;
-            mskPlacaveiculo.TextAlign = HorizontalAlignment.Center;
             // 
             // lblPlacaVeiculo
             // 
             lblPlacaVeiculo.AutoSize = true;
             lblPlacaVeiculo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblPlacaVeiculo.ForeColor = Color.Black;
-            lblPlacaVeiculo.Location = new Point(26, 37);
+            lblPlacaVeiculo.Location = new Point(28, 61);
             lblPlacaVeiculo.Margin = new Padding(4, 0, 4, 0);
             lblPlacaVeiculo.Name = "lblPlacaVeiculo";
             lblPlacaVeiculo.Size = new Size(158, 22);
@@ -202,6 +206,7 @@
             // 
             // grpDadosVeiculo
             // 
+            grpDadosVeiculo.BackColor = Color.White;
             grpDadosVeiculo.Controls.Add(mskPlacaveiculo);
             grpDadosVeiculo.Controls.Add(txtNomeCliente);
             grpDadosVeiculo.Controls.Add(lblPlacaVeiculo);
@@ -223,32 +228,38 @@
             // 
             // txtNomeCliente
             // 
-            txtNomeCliente.Enabled = false;
-            txtNomeCliente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtNomeCliente.Location = new Point(149, 69);
+            txtNomeCliente.BackColor = Color.White;
+            txtNomeCliente.BorderStyle = BorderStyle.FixedSingle;
+            txtNomeCliente.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtNomeCliente.Location = new Point(189, 120);
             txtNomeCliente.Margin = new Padding(4);
             txtNomeCliente.Name = "txtNomeCliente";
-            txtNomeCliente.Size = new Size(260, 29);
+            txtNomeCliente.ReadOnly = true;
+            txtNomeCliente.Size = new Size(225, 29);
             txtNomeCliente.TabIndex = 5;
             // 
             // txtCorModelo
             // 
-            txtCorModelo.Enabled = false;
-            txtCorModelo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCorModelo.Location = new Point(149, 110);
+            txtCorModelo.BackColor = Color.White;
+            txtCorModelo.BorderStyle = BorderStyle.FixedSingle;
+            txtCorModelo.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtCorModelo.Location = new Point(189, 186);
             txtCorModelo.Margin = new Padding(4);
             txtCorModelo.Name = "txtCorModelo";
-            txtCorModelo.Size = new Size(260, 29);
+            txtCorModelo.ReadOnly = true;
+            txtCorModelo.Size = new Size(225, 29);
             txtCorModelo.TabIndex = 4;
             // 
             // txtNumeroVaga
             // 
-            txtNumeroVaga.Enabled = false;
-            txtNumeroVaga.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtNumeroVaga.Location = new Point(149, 156);
+            txtNumeroVaga.BackColor = Color.White;
+            txtNumeroVaga.BorderStyle = BorderStyle.FixedSingle;
+            txtNumeroVaga.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtNumeroVaga.Location = new Point(351, 59);
             txtNumeroVaga.Margin = new Padding(4);
             txtNumeroVaga.Name = "txtNumeroVaga";
-            txtNumeroVaga.Size = new Size(260, 29);
+            txtNumeroVaga.ReadOnly = true;
+            txtNumeroVaga.Size = new Size(54, 29);
             txtNumeroVaga.TabIndex = 3;
             // 
             // lblVaga
@@ -256,7 +267,7 @@
             lblVaga.AutoSize = true;
             lblVaga.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblVaga.ForeColor = Color.Black;
-            lblVaga.Location = new Point(26, 159);
+            lblVaga.Location = new Point(294, 61);
             lblVaga.Margin = new Padding(4, 0, 4, 0);
             lblVaga.Name = "lblVaga";
             lblVaga.Size = new Size(58, 22);
@@ -268,7 +279,7 @@
             lblCorModelo.AutoSize = true;
             lblCorModelo.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblCorModelo.ForeColor = Color.Black;
-            lblCorModelo.Location = new Point(26, 115);
+            lblCorModelo.Location = new Point(28, 186);
             lblCorModelo.Margin = new Padding(4, 0, 4, 0);
             lblCorModelo.Name = "lblCorModelo";
             lblCorModelo.Size = new Size(124, 22);
@@ -280,12 +291,12 @@
             lblCliente.AutoSize = true;
             lblCliente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblCliente.ForeColor = Color.Black;
-            lblCliente.Location = new Point(26, 76);
+            lblCliente.Location = new Point(28, 120);
             lblCliente.Margin = new Padding(4, 0, 4, 0);
             lblCliente.Name = "lblCliente";
-            lblCliente.Size = new Size(74, 22);
+            lblCliente.Size = new Size(157, 22);
             lblCliente.TabIndex = 0;
-            lblCliente.Text = "Cliente:";
+            lblCliente.Text = "Nome do Cliente:";
             // 
             // grpMovimentacao
             // 
@@ -308,25 +319,27 @@
             // 
             // dtInfoHrSaida
             // 
+            dtInfoHrSaida.CalendarMonthBackground = SystemColors.Control;
             dtInfoHrSaida.CustomFormat = "HH:mm";
-            dtInfoHrSaida.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtInfoHrSaida.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dtInfoHrSaida.Format = DateTimePickerFormat.Custom;
             dtInfoHrSaida.Location = new Point(232, 113);
             dtInfoHrSaida.Margin = new Padding(4);
             dtInfoHrSaida.Name = "dtInfoHrSaida";
             dtInfoHrSaida.ShowUpDown = true;
-            dtInfoHrSaida.Size = new Size(284, 29);
+            dtInfoHrSaida.Size = new Size(215, 29);
             dtInfoHrSaida.TabIndex = 5;
             // 
             // dtInfoDtSaida
             // 
+            dtInfoDtSaida.CalendarMonthBackground = SystemColors.Control;
             dtInfoDtSaida.CustomFormat = "HH:mm";
-            dtInfoDtSaida.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtInfoDtSaida.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dtInfoDtSaida.Format = DateTimePickerFormat.Short;
-            dtInfoDtSaida.Location = new Point(232, 76);
+            dtInfoDtSaida.Location = new Point(232, 71);
             dtInfoDtSaida.Margin = new Padding(4);
             dtInfoDtSaida.Name = "dtInfoDtSaida";
-            dtInfoDtSaida.Size = new Size(284, 29);
+            dtInfoDtSaida.Size = new Size(215, 29);
             dtInfoDtSaida.TabIndex = 4;
             // 
             // lblHoraSaida
@@ -355,12 +368,14 @@
             // 
             // txtDtHoraEntrada
             // 
-            txtDtHoraEntrada.Enabled = false;
-            txtDtHoraEntrada.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtDtHoraEntrada.Location = new Point(232, 30);
+            txtDtHoraEntrada.BackColor = Color.White;
+            txtDtHoraEntrada.BorderStyle = BorderStyle.FixedSingle;
+            txtDtHoraEntrada.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtDtHoraEntrada.Location = new Point(232, 37);
             txtDtHoraEntrada.Margin = new Padding(4);
             txtDtHoraEntrada.Name = "txtDtHoraEntrada";
-            txtDtHoraEntrada.Size = new Size(284, 29);
+            txtDtHoraEntrada.ReadOnly = true;
+            txtDtHoraEntrada.Size = new Size(215, 29);
             txtDtHoraEntrada.TabIndex = 1;
             // 
             // lblDataHoraEntrada
@@ -407,21 +422,21 @@
             // 
             // lblValorAPagar
             // 
-            lblValorAPagar.AutoSize = true;
             lblValorAPagar.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblValorAPagar.ForeColor = Color.Black;
-            lblValorAPagar.Location = new Point(417, 12);
+            lblValorAPagar.Location = new Point(393, 12);
             lblValorAPagar.Name = "lblValorAPagar";
-            lblValorAPagar.Size = new Size(59, 22);
+            lblValorAPagar.Size = new Size(83, 22);
             lblValorAPagar.TabIndex = 6;
             lblValorAPagar.Text = "00,00";
+            lblValorAPagar.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lbl_rs
             // 
             lbl_rs.AutoSize = true;
             lbl_rs.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lbl_rs.ForeColor = Color.Black;
-            lbl_rs.Location = new Point(367, 12);
+            lbl_rs.Location = new Point(363, 12);
             lbl_rs.Name = "lbl_rs";
             lbl_rs.Size = new Size(34, 22);
             lbl_rs.TabIndex = 5;
@@ -441,19 +456,25 @@
             // 
             // txtInfoTarifa
             // 
-            txtInfoTarifa.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtInfoTarifa.Location = new Point(243, 75);
+            txtInfoTarifa.BackColor = Color.White;
+            txtInfoTarifa.BorderStyle = BorderStyle.FixedSingle;
+            txtInfoTarifa.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtInfoTarifa.Location = new Point(243, 78);
             txtInfoTarifa.Margin = new Padding(4);
             txtInfoTarifa.Name = "txtInfoTarifa";
+            txtInfoTarifa.ReadOnly = true;
             txtInfoTarifa.Size = new Size(273, 29);
             txtInfoTarifa.TabIndex = 3;
             // 
             // txtInfoTempoPermanencia
             // 
-            txtInfoTempoPermanencia.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtInfoTempoPermanencia.Location = new Point(243, 38);
+            txtInfoTempoPermanencia.BackColor = Color.White;
+            txtInfoTempoPermanencia.BorderStyle = BorderStyle.FixedSingle;
+            txtInfoTempoPermanencia.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtInfoTempoPermanencia.Location = new Point(243, 41);
             txtInfoTempoPermanencia.Margin = new Padding(4);
             txtInfoTempoPermanencia.Name = "txtInfoTempoPermanencia";
+            txtInfoTempoPermanencia.ReadOnly = true;
             txtInfoTempoPermanencia.Size = new Size(273, 29);
             txtInfoTempoPermanencia.TabIndex = 2;
             // 
@@ -485,6 +506,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
             ClientSize = new Size(1050, 651);
             Controls.Add(grpCalculo);
             Controls.Add(grpMovimentacao);
