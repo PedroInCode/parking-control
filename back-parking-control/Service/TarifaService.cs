@@ -1,4 +1,5 @@
 ﻿using back_parking_control.Data.Repository;
+using back_parking_control.Model;
 using back_parking_control.Model.DTO;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,24 @@ using System.Threading.Tasks;
 
 namespace back_parking_control.Service;
 
-public class TarifaService
+public static class TarifaService
 {
-    
+    public static decimal CalcularPagamento(Permanencia tempoPermanencia)
+    {
+        decimal valorTotal = 0;
+
+        DadosTarifa tarifaVigente = TarifaRepository.BuscarVigente()!;
+
+        //horas incluidas 1 - 12 | horas adicionais - 6 | Pernoite - 35 | Diaria - 50
+
+        if(tarifaVigente != null || tempoPermanencia != null)
+        {
+            if(tempoPermanencia.DiasPermanencia >= 1)
+            {
+                valorTotal += tarifaVigente.ValorDiaria * tempoPermanencia.DiasPermanencia;
+            }
+        }
+
+        return valorTotal;
+    }
 }

@@ -1,5 +1,7 @@
 ﻿using back_parking_control.Data.Repository;
+using back_parking_control.Model;
 using back_parking_control.Model.DTO;
+using back_parking_control.Service;
 
 namespace frm_parking_control
 {
@@ -74,20 +76,27 @@ namespace frm_parking_control
         private void CalcularDiferencaPermanencia(DateTime hInicio, DateTime hFim)
         {
             TimeSpan diferenca = hFim - hInicio;
-            
-            int qtdHoras = (int)diferenca.TotalHours;
-            int qtdMinutos = diferenca.Minutes;
-            int dias = qtdHoras / 24;
 
-            if(qtdHoras >= 24)
+            int qtdHoras = (int)diferenca.TotalHours;
+            int qtdTotalHoras = diferenca.Hours;
+            int qtdMinutos = diferenca.Minutes;
+            int qtdDias = diferenca.Days;
+
+            Permanencia tempo = new Permanencia(qtdDias, qtdHoras, qtdTotalHoras, qtdMinutos);
+
+            decimal valorPagamento = TarifaService.CalcularPagamento(tempo);
+
+            MessageBox.Show(valorPagamento.ToString());
+
+            if (qtdHoras >= 24)
             {
-                qtdHoras = qtdHoras % 24;
-                string mensagemDias = dias == 1 ? "dia" : "dias";
-                txtInfoTempoPermanencia.Text = $" {dias:D2} {mensagemDias}, {qtdHoras:D2} horas e {qtdMinutos:D2} minutos";
+                txtInfoTempoPermanencia.Text =
+                    $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}, " +
+                    $"{qtdTotalHoras:D2}:{qtdMinutos:D2}";
             }
             else
             {
-                txtInfoTempoPermanencia.Text = $" {qtdHoras:D2} horas e {qtdMinutos:D2} minutos";
+                txtInfoTempoPermanencia.Text = $"{qtdHoras:D2}:{qtdMinutos:D2}";
             }
         }
 
