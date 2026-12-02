@@ -8,12 +8,55 @@ namespace back_parking_control.Model.DTO;
 
 public class DadosTarifa
 {
-    public int IdTarifa { get; set; }
-    public int HorasIncluidas { get; set; }
-    public decimal ValorInicial { get; set; }
-    public decimal ValorHoraAdicional { get; set; }
-    public decimal ValorPerNoite { get; set; }
-    public decimal ValorDiaria { get; set; }
-    public DateTime InicioVigencia { get; set; }
-    public DateTime? FimVigencia { get; set; } 
+    private int _idTarifa;
+    private int _horasIncluidas;
+    private decimal _valorInicial;
+    private decimal _valorHoraAdicional;
+    private decimal _valorPernoite;
+    private decimal _valorDiaria;
+    private DateTime _inicioVigencia;
+    private DateTime? _fimVigencia;
+
+    public int IdTarifa { get => _idTarifa; set => _idTarifa = value; }
+    public int HorasIncluidas { get => _horasIncluidas; set => _horasIncluidas = value; }
+    public decimal ValorInicial { get => _valorInicial; set => _valorInicial = value; }
+    public decimal ValorHoraAdicional { get => _valorHoraAdicional; set => _valorHoraAdicional = value; }
+    public decimal ValorPernoite { get => _valorPernoite; set => _valorPernoite = value; }
+    public decimal ValorDiaria { get => _valorDiaria; set => _valorDiaria = value; }
+    public DateTime InicioVigencia { get => _inicioVigencia; set => _inicioVigencia = value; }
+    public DateTime? FimVigencia { get => _fimVigencia; set => _fimVigencia = value; }
+
+    public DadosTarifa()
+    {
+    }
+
+    public DadosTarifa(
+        int horasIncluidas,
+        decimal valorInicial,
+        decimal valorHoraAdicional,
+        decimal valorPernoite,
+        decimal valorDiaria)
+    {
+        HorasIncluidas = horasIncluidas;
+        ValorInicial = valorInicial;
+        ValorHoraAdicional = valorHoraAdicional;
+        ValorPernoite = valorPernoite;
+        ValorDiaria = valorDiaria;
+    }
+
+    public DadosTarifa(
+        int idTarifa,
+        int horasIncluidas,
+        decimal valorInicial,
+        decimal valorHoraAdicional,
+        decimal valorPernoite,
+        decimal valorDiaria,
+        DateTime inicioVigencia,
+        DateTime? fimVigencia)
+        : this(horasIncluidas, valorInicial, valorHoraAdicional, valorPernoite, valorDiaria)
+    {
+        IdTarifa = idTarifa;
+        InicioVigencia = inicioVigencia;
+        FimVigencia = fimVigencia;
+    }
 }

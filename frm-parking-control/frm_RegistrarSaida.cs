@@ -7,7 +7,7 @@ namespace frm_parking_control
     {
         private string numVaga;
         private int idVaga;
-        private DadosSaidaVeiculo? dadosVeiculo = null;
+        private DadosSaidaVeiculo? dadosSaida = null;
 
         public frm_RegistrarSaida()
         {
@@ -23,18 +23,22 @@ namespace frm_parking_control
         private void frm_RegistrarSaida_Load(object sender, EventArgs e)
         {
             txtNumeroVaga.Text = numVaga;
-            dadosVeiculo = SaidaRepository.BuscarMovimentacaoAbertaPorIdVaga(idVaga);
+            dadosSaida = SaidaRepository.BuscarMovimentacaoAbertaPorIdVaga(idVaga);
 
-            if (dadosVeiculo != null)
+            if (dadosSaida != null)
             {
-                mskPlacaveiculo.Text = dadosVeiculo.Placa;
-                txtNomeCliente.Text = dadosVeiculo.NomeCliente;
-                txtCorModelo.Text = $"{dadosVeiculo.Cor} / {dadosVeiculo.Modelo}";
-                txtDtHoraEntrada.Text = dadosVeiculo.DataHoraEntrada.ToString("dd/MM/yyyy HH:mm:ss");
-                dtInfoDtSaida.Value = DateTime.Now.Date;
-                dtInfoHrSaida.Value = DateTime.Today
-                    .AddHours(DateTime.Now.Hour)
-                    .AddMinutes(DateTime.Now.Minute);
+                mskPlacaveiculo.Text = dadosSaida.Placa;
+                txtNomeCliente.Text = dadosSaida.NomeCliente;
+                txtCorModelo.Text = $"{dadosSaida.Cor} / {dadosSaida.Modelo}";
+                txtDtHoraEntrada.Text = dadosSaida.DataHoraEntrada.ToString("dd/MM/yyyy HH:mm:ss");
+                AtualizarHorarioSaida();
+
+                DateTime dataHoraSaida = dtInfoDtSaida.Value
+                    .AddHours(dtInfoHrSaida.Value.Hour)
+                    .AddMinutes(dtInfoHrSaida.Value.Minute)
+                    .AddSeconds(dtInfoHrSaida.Value.Second);
+
+                CalcularDiferencaPermanencia(dadosSaida.DataHoraEntrada, dataHoraSaida);
             }
             else
             {
@@ -42,6 +46,7 @@ namespace frm_parking_control
                 this.Close();
                 return;
             }
+
         }
 
         private void btnCancelar_Click(object sender, EventArgs e)
@@ -49,6 +54,46 @@ namespace frm_parking_control
             this.Close();
 
             this.DialogResult = DialogResult.Cancel;
+        }
+
+        private void AtualizarHorarioSaida()
+        {
+            dtInfoDtSaida.Value = DateTime.Now.Date;
+            dtInfoHrSaida.Value = DateTime.Today
+                .AddHours(DateTime.Now.Hour)
+                .AddMinutes(DateTime.Now.Minute);
+        }
+
+        private int CalcularDiferencaHoras(DateTime dataHoraEntrada, DateTime dataHoraSaida)
+        {
+            TimeSpan diferenca = dataHoraSaida - dataHoraEntrada;
+            MessageBox.Show($"Diferença de horas: {diferenca.TotalHours:F2} horas", "Informação", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return (int)diferenca.TotalHours;
+        }
+
+        private void CalcularDiferencaPermanencia(DateTime hInicio, DateTime hFim)
+        {
+            TimeSpan diferenca = hFim - hInicio;
+            
+            int qtdHoras = (int)diferenca.TotalHours;
+            int qtdMinutos = diferenca.Minutes;
+            int dias = qtdHoras / 24;
+
+            if(qtdHoras >= 24)
+            {
+                qtdHoras = qtdHoras % 24;
+                string mensagemDias = dias == 1 ? "dia" : "dias";
+                txtInfoTempoPermanencia.Text = $" {dias:D2} {mensagemDias}, {qtdHoras:D2} horas e {qtdMinutos:D2} minutos";
+            }
+            else
+            {
+                txtInfoTempoPermanencia.Text = $" {qtdHoras:D2} horas e {qtdMinutos:D2} minutos";
+            }
+        }
+
+        private void btnAtualizar_Click(object sender, EventArgs e)
+        {
+            AtualizarHorarioSaida();
         }
     }
 }

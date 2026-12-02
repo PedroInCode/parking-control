@@ -47,6 +47,7 @@
             lblCorModelo = new Label();
             lblCliente = new Label();
             grpMovimentacao = new GroupBox();
+            btnAtualizar = new Button();
             dtInfoHrSaida = new DateTimePicker();
             dtInfoDtSaida = new DateTimePicker();
             lblHoraSaida = new Label();
@@ -163,7 +164,6 @@
             // btnRegistrarSaida
             // 
             btnRegistrarSaida.BackColor = Color.FromArgb(39, 133, 43);
-            btnRegistrarSaida.Enabled = false;
             btnRegistrarSaida.FlatStyle = FlatStyle.Flat;
             btnRegistrarSaida.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnRegistrarSaida.ForeColor = Color.White;
@@ -261,6 +261,7 @@
             txtNumeroVaga.ReadOnly = true;
             txtNumeroVaga.Size = new Size(54, 29);
             txtNumeroVaga.TabIndex = 3;
+            txtNumeroVaga.TextAlign = HorizontalAlignment.Center;
             // 
             // lblVaga
             // 
@@ -300,6 +301,7 @@
             // 
             // grpMovimentacao
             // 
+            grpMovimentacao.Controls.Add(btnAtualizar);
             grpMovimentacao.Controls.Add(dtInfoHrSaida);
             grpMovimentacao.Controls.Add(dtInfoDtSaida);
             grpMovimentacao.Controls.Add(lblHoraSaida);
@@ -317,6 +319,17 @@
             grpMovimentacao.TabStop = false;
             grpMovimentacao.Text = "Movimentação";
             // 
+            // btnAtualizar
+            // 
+            btnAtualizar.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAtualizar.Location = new Point(344, 109);
+            btnAtualizar.Name = "btnAtualizar";
+            btnAtualizar.Size = new Size(103, 33);
+            btnAtualizar.TabIndex = 6;
+            btnAtualizar.Text = "Atualizar";
+            btnAtualizar.UseVisualStyleBackColor = true;
+            btnAtualizar.Click += btnAtualizar_Click;
+            // 
             // dtInfoHrSaida
             // 
             dtInfoHrSaida.CalendarMonthBackground = SystemColors.Control;
@@ -327,7 +340,7 @@
             dtInfoHrSaida.Margin = new Padding(4);
             dtInfoHrSaida.Name = "dtInfoHrSaida";
             dtInfoHrSaida.ShowUpDown = true;
-            dtInfoHrSaida.Size = new Size(215, 29);
+            dtInfoHrSaida.Size = new Size(87, 29);
             dtInfoHrSaida.TabIndex = 5;
             // 
             // dtInfoDtSaida
@@ -403,7 +416,7 @@
             grpCalculo.Margin = new Padding(4);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Padding = new Padding(4);
-            grpCalculo.Size = new Size(539, 174);
+            grpCalculo.Size = new Size(539, 249);
             grpCalculo.TabIndex = 5;
             grpCalculo.TabStop = false;
             grpCalculo.Text = "Cálculo do Estacionamento";
@@ -415,7 +428,7 @@
             panel1.Controls.Add(lbl_rs);
             panel1.Controls.Add(lblValorPagar);
             panel1.ForeColor = Color.White;
-            panel1.Location = new Point(24, 121);
+            panel1.Location = new Point(28, 196);
             panel1.Name = "panel1";
             panel1.Size = new Size(492, 46);
             panel1.TabIndex = 6;
@@ -428,7 +441,7 @@
             lblValorAPagar.Name = "lblValorAPagar";
             lblValorAPagar.Size = new Size(83, 22);
             lblValorAPagar.TabIndex = 6;
-            lblValorAPagar.Text = "00,00";
+            lblValorAPagar.Text = "0,00";
             lblValorAPagar.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lbl_rs
@@ -459,11 +472,11 @@
             txtInfoTarifa.BackColor = Color.White;
             txtInfoTarifa.BorderStyle = BorderStyle.FixedSingle;
             txtInfoTarifa.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtInfoTarifa.Location = new Point(243, 78);
+            txtInfoTarifa.Location = new Point(18, 145);
             txtInfoTarifa.Margin = new Padding(4);
             txtInfoTarifa.Name = "txtInfoTarifa";
             txtInfoTarifa.ReadOnly = true;
-            txtInfoTarifa.Size = new Size(273, 29);
+            txtInfoTarifa.Size = new Size(510, 29);
             txtInfoTarifa.TabIndex = 3;
             // 
             // txtInfoTempoPermanencia
@@ -471,11 +484,11 @@
             txtInfoTempoPermanencia.BackColor = Color.White;
             txtInfoTempoPermanencia.BorderStyle = BorderStyle.FixedSingle;
             txtInfoTempoPermanencia.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtInfoTempoPermanencia.Location = new Point(243, 41);
+            txtInfoTempoPermanencia.Location = new Point(20, 67);
             txtInfoTempoPermanencia.Margin = new Padding(4);
             txtInfoTempoPermanencia.Name = "txtInfoTempoPermanencia";
             txtInfoTempoPermanencia.ReadOnly = true;
-            txtInfoTempoPermanencia.Size = new Size(273, 29);
+            txtInfoTempoPermanencia.Size = new Size(508, 29);
             txtInfoTempoPermanencia.TabIndex = 2;
             // 
             // lblTarifaVigente
@@ -483,7 +496,7 @@
             lblTarifaVigente.AutoSize = true;
             lblTarifaVigente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTarifaVigente.ForeColor = Color.Black;
-            lblTarifaVigente.Location = new Point(18, 78);
+            lblTarifaVigente.Location = new Point(20, 117);
             lblTarifaVigente.Margin = new Padding(4, 0, 4, 0);
             lblTarifaVigente.Name = "lblTarifaVigente";
             lblTarifaVigente.Size = new Size(131, 22);
@@ -570,5 +583,6 @@
         private Label lblTitulo;
         private Label lblSubtitulo;
         private Label lbl_Subtitulo2;
+        private Button btnAtualizar;
     }
 }

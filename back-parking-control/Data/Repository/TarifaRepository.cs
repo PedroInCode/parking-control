@@ -11,62 +11,46 @@ namespace back_parking_control.Data.Repository;
 public class TarifaRepository
 {
     /// <summary>
-    /// Busca a tarifa vigente na data informada.
-    /// Retorna null caso não exista tarifa válida.
+    /// Retorna a tarifa válida no momento atual ou null se não houver tarifa vigente.
     /// </summary>
-    public static DadosTarifa? BuscarTarifaVigente(DateTime dataReferencia)
+    public static DadosTarifa? BuscarVigente()
     {
         const string sql = @"
-            SELECT
-                id_tarifa AS IdTarifa,
-                horas_incluidas AS HorasIncluidas,
-                valor_inicial AS ValorInicial,
-                valor_hora_adicional AS ValorHoraAdicional,
-                valor_pernoite AS ValorPernoite,
-                valor_diaria AS ValorDiaria,
-                inicio_vigencia AS InicioVigencia,
-                fim_vigencia AS FimVigencia
-
-            FROM tarifas
-
-            WHERE
-                inicio_vigencia <= @dataReferencia
-                AND (
-                    fim_vigencia IS NULL
-                    OR fim_vigencia >= @dataReferencia
-                )
-
-            ORDER BY inicio_vigencia DESC
-
-            LIMIT 1;";
+                SELECT
+                    id_tarifa,
+                    horas_incluidas,
+                    valor_inicial,
+                    valor_hora_adicional,
+                    valor_pernoite,
+                    valor_diaria,
+                    inicio_vigencia,
+                    fim_vigencia
+                FROM tarifas
+                WHERE inicio_vigencia <= CURRENT_TIMESTAMP
+                  AND (fim_vigencia IS NULL OR fim_vigencia > CURRENT_TIMESTAMP)
+                ORDER BY inicio_vigencia DESC
+                LIMIT 1;";
 
         using var comando = new MySqlCommand(sql);
-
-        comando.Parameters.AddWithValue(
-            "@dataReferencia",
-            dataReferencia
-        );
-
         using var leitor = Banco.ExecutarConsulta(comando);
 
         if (!leitor.Read())
             return null;
 
+        int ordinalFimVigencia = leitor.GetOrdinal("fim_vigencia");
+
         return new DadosTarifa
         {
-            IdTarifa = leitor.GetInt32("IdTarifa"),
-            HorasIncluidas = leitor.GetInt32("HorasIncluidas"),
-
-            ValorInicial = leitor.GetDecimal("ValorInicial"),
-            ValorHoraAdicional = leitor.GetDecimal("ValorHoraAdicional"),
-            ValorPerNoite = leitor.GetDecimal("ValorPernoite"),
-            ValorDiaria = leitor.GetDecimal("ValorDiaria"),
-
-            InicioVigencia = leitor.GetDateTime("InicioVigencia"),
-
-            FimVigencia = leitor.IsDBNull(leitor.GetOrdinal("FimVigencia"))
+            IdTarifa = leitor.GetInt32("id_tarifa"),
+            HorasIncluidas = leitor.GetInt32("horas_incluidas"),
+            ValorInicial = leitor.GetDecimal("valor_inicial"),
+            ValorHoraAdicional = leitor.GetDecimal("valor_hora_adicional"),
+            ValorPernoite = leitor.GetDecimal("valor_pernoite"),
+            ValorDiaria = leitor.GetDecimal("valor_diaria"),
+            InicioVigencia = leitor.GetDateTime("inicio_vigencia"),
+            FimVigencia = leitor.IsDBNull(ordinalFimVigencia)
                 ? null
-                : leitor.GetDateTime("FimVigencia")
+                : leitor.GetDateTime(ordinalFimVigencia)
         };
     }
 }
