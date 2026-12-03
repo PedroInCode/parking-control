@@ -57,7 +57,6 @@
             grpCalculo = new GroupBox();
             panel1 = new Panel();
             lblValorAPagar = new Label();
-            lbl_rs = new Label();
             lblValorPagar = new Label();
             txtInfoTarifa = new TextBox();
             txtInfoTempoPermanencia = new TextBox();
@@ -177,6 +176,7 @@
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.TextAlign = ContentAlignment.MiddleRight;
             btnRegistrarSaida.UseVisualStyleBackColor = false;
+            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // mskPlacaveiculo
             // 
@@ -425,7 +425,6 @@
             // 
             panel1.BackColor = Color.FromArgb(223, 247, 231);
             panel1.Controls.Add(lblValorAPagar);
-            panel1.Controls.Add(lbl_rs);
             panel1.Controls.Add(lblValorPagar);
             panel1.ForeColor = Color.White;
             panel1.Location = new Point(28, 196);
@@ -435,25 +434,14 @@
             // 
             // lblValorAPagar
             // 
-            lblValorAPagar.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblValorAPagar.Font = new Font("Arial", 16.25F, FontStyle.Bold);
             lblValorAPagar.ForeColor = Color.Black;
-            lblValorAPagar.Location = new Point(393, 12);
+            lblValorAPagar.Location = new Point(333, 6);
             lblValorAPagar.Name = "lblValorAPagar";
-            lblValorAPagar.Size = new Size(83, 22);
+            lblValorAPagar.Size = new Size(156, 34);
             lblValorAPagar.TabIndex = 6;
-            lblValorAPagar.Text = "0,00";
+            lblValorAPagar.Text = "R$ 0,00";
             lblValorAPagar.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lbl_rs
-            // 
-            lbl_rs.AutoSize = true;
-            lbl_rs.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lbl_rs.ForeColor = Color.Black;
-            lbl_rs.Location = new Point(363, 12);
-            lbl_rs.Name = "lbl_rs";
-            lbl_rs.Size = new Size(34, 22);
-            lbl_rs.TabIndex = 5;
-            lbl_rs.Text = "R$";
             // 
             // lblValorPagar
             // 
@@ -577,7 +565,6 @@
         private Button btnRegistrarSaida;
         private Button btnCancelar;
         private Panel panel1;
-        private Label lbl_rs;
         private Label lblValorAPagar;
         private PictureBox picLogo;
         private Label lblTitulo;
