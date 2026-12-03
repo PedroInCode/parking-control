@@ -91,7 +91,8 @@ public class SaidaRepository
     }
 
     /// <summary>
-    /// Encerra uma movimentação aberta. O valor deve ser calculado pela aplicação.
+    /// Encerra uma movimentação aberta e grava o valor calculado pela aplicação.
+    /// O gatilho do banco libera a vaga quando a saída é preenchida.
     /// </summary>
     public static bool RegistrarSaida(
         int idMovimentacao,

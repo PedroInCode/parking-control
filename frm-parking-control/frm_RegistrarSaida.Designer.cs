@@ -36,7 +36,6 @@
             picLogo = new PictureBox();
             panel2 = new Panel();
             btnCancelar = new Button();
-            btnRegistrarSaida = new Button();
             mskPlacaveiculo = new MaskedTextBox();
             lblPlacaVeiculo = new Label();
             grpDadosVeiculo = new GroupBox();
@@ -58,9 +57,7 @@
             panel1 = new Panel();
             lblValorAPagar = new Label();
             lblValorPagar = new Label();
-            txtInfoTarifa = new TextBox();
             txtInfoTempoPermanencia = new TextBox();
-            lblTarifaVigente = new Label();
             lblTempoPermanencia = new Label();
             pnlCabecalho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
@@ -133,7 +130,6 @@
             // panel2
             // 
             panel2.Controls.Add(btnCancelar);
-            panel2.Controls.Add(btnRegistrarSaida);
             panel2.Dock = DockStyle.Bottom;
             panel2.Location = new Point(0, 572);
             panel2.Margin = new Padding(4);
@@ -159,24 +155,6 @@
             btnCancelar.TextAlign = ContentAlignment.MiddleRight;
             btnCancelar.UseVisualStyleBackColor = false;
             btnCancelar.Click += btnCancelar_Click;
-            // 
-            // btnRegistrarSaida
-            // 
-            btnRegistrarSaida.BackColor = Color.FromArgb(39, 133, 43);
-            btnRegistrarSaida.FlatStyle = FlatStyle.Flat;
-            btnRegistrarSaida.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnRegistrarSaida.ForeColor = Color.White;
-            btnRegistrarSaida.Image = Properties.Resources.iconCheck;
-            btnRegistrarSaida.ImageAlign = ContentAlignment.MiddleLeft;
-            btnRegistrarSaida.Location = new Point(723, 36);
-            btnRegistrarSaida.Margin = new Padding(4);
-            btnRegistrarSaida.Name = "btnRegistrarSaida";
-            btnRegistrarSaida.Size = new Size(180, 31);
-            btnRegistrarSaida.TabIndex = 0;
-            btnRegistrarSaida.Text = "Registrar Saída";
-            btnRegistrarSaida.TextAlign = ContentAlignment.MiddleRight;
-            btnRegistrarSaida.UseVisualStyleBackColor = false;
-            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // mskPlacaveiculo
             // 
@@ -406,9 +384,7 @@
             // grpCalculo
             // 
             grpCalculo.Controls.Add(panel1);
-            grpCalculo.Controls.Add(txtInfoTarifa);
             grpCalculo.Controls.Add(txtInfoTempoPermanencia);
-            grpCalculo.Controls.Add(lblTarifaVigente);
             grpCalculo.Controls.Add(lblTempoPermanencia);
             grpCalculo.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             grpCalculo.ForeColor = Color.FromArgb(5, 31, 71);
@@ -416,7 +392,7 @@
             grpCalculo.Margin = new Padding(4);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Padding = new Padding(4);
-            grpCalculo.Size = new Size(539, 249);
+            grpCalculo.Size = new Size(539, 174);
             grpCalculo.TabIndex = 5;
             grpCalculo.TabStop = false;
             grpCalculo.Text = "Cálculo do Estacionamento";
@@ -427,9 +403,9 @@
             panel1.Controls.Add(lblValorAPagar);
             panel1.Controls.Add(lblValorPagar);
             panel1.ForeColor = Color.White;
-            panel1.Location = new Point(28, 196);
+            panel1.Location = new Point(20, 115);
             panel1.Name = "panel1";
-            panel1.Size = new Size(492, 46);
+            panel1.Size = new Size(508, 46);
             panel1.TabIndex = 6;
             // 
             // lblValorAPagar
@@ -448,24 +424,12 @@
             lblValorPagar.AutoSize = true;
             lblValorPagar.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblValorPagar.ForeColor = Color.Black;
-            lblValorPagar.Location = new Point(15, 12);
+            lblValorPagar.Location = new Point(15, 13);
             lblValorPagar.Margin = new Padding(4, 0, 4, 0);
             lblValorPagar.Name = "lblValorPagar";
             lblValorPagar.Size = new Size(141, 22);
             lblValorPagar.TabIndex = 4;
             lblValorPagar.Text = "Valor a Pagar:";
-            // 
-            // txtInfoTarifa
-            // 
-            txtInfoTarifa.BackColor = Color.White;
-            txtInfoTarifa.BorderStyle = BorderStyle.FixedSingle;
-            txtInfoTarifa.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtInfoTarifa.Location = new Point(18, 145);
-            txtInfoTarifa.Margin = new Padding(4);
-            txtInfoTarifa.Name = "txtInfoTarifa";
-            txtInfoTarifa.ReadOnly = true;
-            txtInfoTarifa.Size = new Size(510, 29);
-            txtInfoTarifa.TabIndex = 3;
             // 
             // txtInfoTempoPermanencia
             // 
@@ -478,18 +442,6 @@
             txtInfoTempoPermanencia.ReadOnly = true;
             txtInfoTempoPermanencia.Size = new Size(508, 29);
             txtInfoTempoPermanencia.TabIndex = 2;
-            // 
-            // lblTarifaVigente
-            // 
-            lblTarifaVigente.AutoSize = true;
-            lblTarifaVigente.Font = new Font("Arial", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTarifaVigente.ForeColor = Color.Black;
-            lblTarifaVigente.Location = new Point(20, 117);
-            lblTarifaVigente.Margin = new Padding(4, 0, 4, 0);
-            lblTarifaVigente.Name = "lblTarifaVigente";
-            lblTarifaVigente.Size = new Size(131, 22);
-            lblTarifaVigente.TabIndex = 1;
-            lblTarifaVigente.Text = "Tarifa Vigente:";
             // 
             // lblTempoPermanencia
             // 
@@ -558,11 +510,8 @@
         private DateTimePicker dtInfoHrSaida;
         private GroupBox grpCalculo;
         private Label lblTempoPermanencia;
-        private Label lblTarifaVigente;
         private TextBox txtInfoTempoPermanencia;
-        private TextBox txtInfoTarifa;
         private Label lblValorPagar;
-        private Button btnRegistrarSaida;
         private Button btnCancelar;
         private Panel panel1;
         private Label lblValorAPagar;

@@ -29,28 +29,4 @@ public static class MovimentacaoRepository
 
         return Banco.ExecutarComando(comando) > 0;
     }
-
-    /// <summary>
-    /// Encerra uma movimentação aberta e grava o valor calculado pela aplicação.
-    /// O gatilho do banco libera a vaga quando a saída é preenchida.
-    /// </summary>
-    public static bool RegistrarSaida(
-        int idMovimentacao,
-        DateTime saida,
-        decimal valorPago)
-    {
-        const string sql = @"
-                UPDATE movimentacoes
-                SET saida = @saida,
-                    valor_pago = @valorPago
-                WHERE id_movimentacao = @idMovimentacao
-                  AND saida IS NULL;";
-
-        using var comando = new MySqlCommand(sql);
-        comando.Parameters.AddWithValue("@saida", saida);
-        comando.Parameters.AddWithValue("@valorPago", valorPago);
-        comando.Parameters.AddWithValue("@idMovimentacao", idMovimentacao);
-
-        return Banco.ExecutarComando(comando) > 0;
-    }
 }

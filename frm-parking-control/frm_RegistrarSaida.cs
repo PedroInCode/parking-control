@@ -114,10 +114,6 @@ namespace frm_parking_control
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
-            else
-            {
-                MessageBox.Show("Ocorreu um erro ao registrar a saída. Por favor, tente novamente.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
     }
 }
