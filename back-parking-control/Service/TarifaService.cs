@@ -25,6 +25,15 @@ public static class TarifaService
             {
                 valorTotal += tarifaVigente.ValorDiaria * tempoPermanencia.DiasPermanencia;
             }
+            if(tempoPermanencia.HorasTotalPermanencia >= 1)
+            {
+                valorTotal += tarifaVigente.ValorInicial;
+
+                if(tempoPermanencia.HorasTotalPermanencia > 1)
+                {
+                    valorTotal += tarifaVigente.ValorHoraAdicional * (tempoPermanencia.HorasTotalPermanencia - 1);
+                }
+            }
         }
 
         return valorTotal;
