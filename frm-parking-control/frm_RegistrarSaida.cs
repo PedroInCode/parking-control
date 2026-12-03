@@ -77,14 +77,13 @@ namespace frm_parking_control
         {
             TimeSpan diferenca = hFim - hInicio;
 
-            int qtdHoras = (int)diferenca.TotalHours;
-            int qtdTotalHoras = diferenca.Hours;
+            
+
+            int qtdHoras = diferenca.Hours;
             int qtdMinutos = diferenca.Minutes;
             int qtdDias = diferenca.Days;
 
-            Permanencia tempo = new Permanencia(qtdDias, qtdHoras, qtdTotalHoras, qtdMinutos);
-
-            decimal valorPagamento = TarifaService.CalcularPagamento(tempo);
+            decimal valorPagamento = TarifaService.CalcularPagamento(qtdDias, qtdHoras, qtdMinutos);
 
             MessageBox.Show(valorPagamento.ToString());
 
@@ -92,7 +91,7 @@ namespace frm_parking_control
             {
                 txtInfoTempoPermanencia.Text =
                     $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}, " +
-                    $"{qtdTotalHoras:D2}:{qtdMinutos:D2}";
+                    $"{qtdHoras:D2}:{qtdMinutos:D2}";
             }
             else
             {

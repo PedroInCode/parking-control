@@ -1,17 +1,13 @@
 ﻿using back_parking_control.Data.Repository;
 using back_parking_control.Model;
 using back_parking_control.Model.DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace back_parking_control.Service;
 
 public static class TarifaService
 {
-    public static decimal CalcularPagamento(Permanencia tempoPermanencia)
+    public static decimal CalcularPagamento(int qtdDias, int qtdHoras, int qtdMinutos)
     {
         decimal valorTotal = 0;
 
@@ -19,20 +15,28 @@ public static class TarifaService
 
         //horas incluidas 1 - 12 | horas adicionais - 6 | Pernoite - 35 | Diaria - 50
 
-        if(tarifaVigente != null || tempoPermanencia != null)
+        if(tarifaVigente != null)
         {
-            if(tempoPermanencia.DiasPermanencia >= 1)
+            //Calculo de Diaria
+            if(qtdDias >= 1)
             {
-                valorTotal += tarifaVigente.ValorDiaria * tempoPermanencia.DiasPermanencia;
+                valorTotal += tarifaVigente.ValorDiaria * qtdDias;
             }
-            if(tempoPermanencia.HorasTotalPermanencia >= 1)
+            //Minutos adicionais
+            if (qtdMinutos >= 15)
             {
-                valorTotal += tarifaVigente.ValorInicial;
+                valorTotal += tarifaVigente.ValorHoraAdicional;
+            }
+            //Calculo das horas
+            if(qtdHoras >= 1)
+            {
+                valorTotal += tarifaVigente.ValorInicial; // Valor primeira hora
 
-                if(tempoPermanencia.HorasTotalPermanencia > 1)
-                {
-                    valorTotal += tarifaVigente.ValorHoraAdicional * (tempoPermanencia.HorasTotalPermanencia - 1);
-                }
+                //Valor horas Adicionais
+                int horasAdicionais = qtdHoras - 1;
+
+                valorTotal += tarifaVigente.ValorHoraAdicional * horasAdicionais;
+
             }
         }
 
