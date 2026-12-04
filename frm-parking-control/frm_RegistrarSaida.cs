@@ -1,5 +1,4 @@
 ﻿using back_parking_control.Data.Repository;
-using back_parking_control.Model;
 using back_parking_control.Model.DTO;
 using back_parking_control.Service;
 
